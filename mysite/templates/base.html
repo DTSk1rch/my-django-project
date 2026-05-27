@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{% block title %}Мой сайт{% endblock %}</title>
+    <style>
+        .navbar { background: #333; padding: 10px; }
+        .nav-link { color: white; margin: 0 15px; text-decoration: none; }
+        .logo { font-size: 24px; color: white; }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <a href="{% url 'home' %}" class="logo">Мой Сайт</a>
+        <span>Кратко о сайте: здесь публикуются актуальные новости</span>
+
+        {% if user.is_authenticated %}
+            <span>Привет, {{ user.username }}!</span>
+            <form action="{% url 'logout' %}" method="post" style="display: inline;">
+                {% csrf_token %}
+                <button type="submit" class="nav-link" style="background: none; border: none; cursor: pointer;">
+                Выход
+                </button>
+            </form>
+            {% if user.is_staff %}
+                <a href="/admin/" class="nav-link">Админ-панель</a>
+            {% endif %}
+        {% else %}
+            <a href="{% url 'login' %}" class="nav-link">Вход</a>
+            <a href="{% url 'register' %}" class="nav-link">Регистрация</a>
+        {% endif %}
+
+        <a href="{% url 'home' %}" class="nav-link">Главная</a>
+        <a href="{% url 'news_list' %}" class="nav-link">Новости</a>
+        <a href="{% url 'contacts' %}" class="nav-link">Контакты</a>
+    </div>
+    <div class="content">
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</html>

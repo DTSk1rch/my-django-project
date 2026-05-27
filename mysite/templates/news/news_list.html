@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block title %}Новости{% endblock %}
+{% block content %}
+<h1>Новости</h1>
+
+<!-- Форма поиска -->
+<form method="get" class="search-form">
+    <input type="text" name="q" value="{{ query }}" placeholder="Поиск по новостям...">
+    <button type="submit">Найти</button>
+</form>
+
+<!-- Кнопки сортировки -->
+<div class="sort-buttons">
+    <a href="?sort=-publication_date{% if query %}&q={{ query }}{% endif %}">Новые сначала</a>
+    <a href="?sort=publication_date{% if query %}&q={{ query }}{% endif %}">Старые сначала</a>
+</div>
+
+<!-- Список новостей -->
+{% for news in news_list %}
+    <div class="news-item">
+        {% if news.image %}
+            <img src="{{ news.image.url }}" alt="{{ news.title }}" style="max-width: 200px;">
+        {% endif %}
+        <h2><a href="{% url 'news_detail' news.pk %}">{{ news.title }}</a></h2>
+        <p>{{ news.content|truncatewords:30 }}</p>
+        <small>Автор: {{ news.author }}, Дата: {{ news.publication_date|date:"d.m.Y H:i" }}</small>
+    </div>
+{% empty %}
+    <p>Новостей пока нет.</p>
+{% endfor %}
+{% endblock %}
